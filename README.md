@@ -1,12 +1,14 @@
-# SQL Study — PostgreSQL puro
+# SQL Study
 
-Estudo prático de SQL puro (PostgreSQL) — JOINs, GROUP BY, HAVING e subqueries — usando o schema real do meu sistema em produção ([Nippon Detail & Custom](https://nippon-detail.netlify.app)), como complemento ao uso diário de SQLAlchemy no dia a dia como backend developer.
+[Português](README.pt-BR.md)
 
-## Contexto
+Hands-on study of raw SQL in PostgreSQL: JOINs, GROUP BY, HAVING and subqueries. I use the real schema of my system in production, [Nippon Detail & Custom](https://nippon-detail.netlify.app), as a complement to the SQLAlchemy I use every day.
 
-Trabalho com FastAPI + SQLAlchemy, onde o ORM abstrai a maior parte do SQL. Esse repositório é um exercício ativo de escrever queries manualmente, sem o ORM, pra entender de fato o que acontece por trás — e conseguir explicar isso em entrevistas técnicas.
+## Context
 
-## Schema utilizado
+I work with FastAPI + SQLAlchemy, where the ORM hides most of the SQL. This repository is where I practice writing queries by hand, without the ORM, to really understand what happens underneath and be able to explain it in technical interviews.
+
+## Schema
 
 ```sql
 client   (client_id, name, cpf, expired)
@@ -16,27 +18,29 @@ material (material_id, name, quantity, value, total_value)
 expense  (expense_id, name, value, date, origin)
 ```
 
-## Conteúdo
+## Content
 
-- [01 - SELECT e WHERE](./01-select-where.sql)
-- [02 - JOINs (INNER e LEFT)](./02-joins.sql)
-- [03 - GROUP BY e HAVING](./03-group-by-having.sql)
+The comments in the files are in Portuguese.
+
+- [01 - SELECT and WHERE](./01-select-where.sql)
+- [02 - JOINs (INNER and LEFT)](./02-joins.sql)
+- [03 - GROUP BY and HAVING](./03-group-by-having.sql)
 - [04 - Subqueries](./04-subqueries.sql)
-- [05 - Exercícios mistos](./05-exercicios-mistos.sql)
-- [06 - Exercícios mistos 2](./06-exercicios-mistos-2.sql)
+- [05 - Mixed exercises](./05-exercicios-mistos.sql)
+- [06 - Mixed exercises 2](./06-exercicios-mistos-2.sql)
 
-## Conceitos cobertos
+## Concepts covered
 
-- `SELECT` / `WHERE` (filtros com `AND`, `OR`, `BETWEEN`, `LIKE`)
-- `INNER JOIN` vs `LEFT JOIN` (incluindo JOIN triplo)
-- `GROUP BY` com funções de agregação (`COUNT`, `SUM`, `AVG`, `MAX`, `MIN`)
-- `HAVING` (filtro pós-agregação)
-- `ORDER BY` e `LIMIT`
-- `DATE_TRUNC` (agrupamento por período)
-- Subqueries: escalar, com `IN` / `NOT IN`, e correlacionada (`EXISTS` / `NOT EXISTS`)
+- `SELECT` / `WHERE` (filters with `AND`, `OR`, `BETWEEN`, `LIKE`)
+- `INNER JOIN` vs `LEFT JOIN` (including a triple JOIN)
+- `GROUP BY` with aggregate functions (`COUNT`, `SUM`, `AVG`, `MAX`, `MIN`)
+- `HAVING` (filter after aggregation)
+- `ORDER BY` and `LIMIT`
+- `DATE_TRUNC` (grouping by period)
+- Subqueries: scalar, with `IN` / `NOT IN`, and correlated (`EXISTS` / `NOT EXISTS`)
 
-## Próximos passos
+## Next steps
 
-- Subquery no `FROM` (tabela derivada) — necessária para casos como "média dos totais agrupados por cliente"
+- Subquery in `FROM` (derived table), needed for cases like "average of the totals grouped by client"
 - Window functions (`ROW_NUMBER`, `RANK`, `OVER PARTITION BY`)
 - CTEs (`WITH ... AS`)
